@@ -1,133 +1,113 @@
-# ATM Simulator 🏧
+# ATM Simulator
 
-A desktop **ATM Management System** built with **Java Swing** (GUI) and **MySQL** (JDBC) that simulates real-world ATM operations — from opening a new bank account to withdrawing cash and checking your balance.
+A simple **ATM Management System** built using **Java Swing** and **MySQL**.
+This project simulates basic ATM operations such as login, deposit, withdrawal, balance enquiry and PIN change.
 
----
+## Features
 
-## ✨ Features
+* User login using Card Number and PIN
+* New bank account registration
+* Auto-generated Card Number and PIN
+* Deposit money
+* Withdraw money
+* Fast Cash option
+* Balance enquiry
+* Mini statement
+* Change ATM PIN
+* Simple transaction menu
 
-- **User Login** — Secure sign-in using Card Number and PIN
-- **New Account Signup** — Multi-page application form (Personal Details → Additional Details → Account Details) with an auto-generated card number and application form number
-- **Deposit** — Add money to your account
-- **Cash Withdrawal** — Withdraw money with a maximum limit check (₹10,000)
-- **Fast Cash** — One-tap withdrawal for preset amounts (₹100 to ₹10,000)
-- **Balance Enquiry** — Instantly check your current balance
-- **Mini Statement** — View recent account/transaction details
-- **PIN Change** — Update your ATM PIN securely
-- **Exit / Transaction Menu** — Simple navigation between all ATM operations
+## Technologies Used
 
----
+* **Java**
+* **Java Swing / AWT** – GUI
+* **MySQL** – Database
+* **JDBC** – Database connectivity
+* **JCalendar** – Date selection in signup form
 
-## 🛠️ Tech Stack
+## Project Structure
 
-| Component        | Technology                          |
-|-------------------|--------------------------------------|
-| Language          | Java                                 |
-| GUI               | Java Swing (AWT)                     |
-| Database          | MySQL                                |
-| DB Connectivity   | JDBC (`com.mysql.cj.jdbc.Driver`)    |
-| Extra Library     | [JCalendar](https://toedter.com/jcalendar/) (`JDateChooser` for date picking in Signup) |
-
----
-
-## 📂 Project Structure
-
-```
-java code/
-├── Login.java           # Login screen (entry point)
-├── Signup.java          # New account signup - Page 1 (Personal Details)
-├── Signup2.java         # New account signup - Page 2 (Additional Details)
-├── Signup3.java         # New account signup - Page 3 (Account Details)
-├── Transactions.java    # Main transaction menu after login
-├── Deposit.java         # Deposit money
-├── Withdrawl.java       # Cash withdrawal
-├── FastCash.java        # Quick withdrawal for fixed amounts
-├── BalanceEnquiry.java  # Check account balance
-├── MiniStatement.java   # View mini statement
-├── Pin.java             # Change ATM PIN
-└── Conn.java            # MySQL database connection class
+```text
+ATM-Simulator/
+│
+├── Login.java
+├── Signup.java
+├── Signup2.java
+├── Signup3.java
+├── Transactions.java
+├── Deposit.java
+├── Withdrawl.java
+├── FastCash.java
+├── BalanceEnquiry.java
+├── MiniStatement.java
+├── Pin.java
+└── Conn.java
 ```
 
----
+## How It Works
 
-## ⚙️ Prerequisites
+1. The user logs in using their **Card Number and PIN**.
+2. After successful login, the transaction menu is displayed.
+3. The user can select operations such as:
 
-- JDK 8 or above
-- MySQL Server
-- MySQL Connector/J (JDBC driver)
-- JCalendar library (for the date picker used in Signup)
+   * Deposit
+   * Withdraw
+   * Fast Cash
+   * Balance Enquiry
+   * Mini Statement
+   * PIN Change
+4. All account and transaction-related data is stored in **MySQL** using JDBC.
 
----
+## Requirements
 
-## 🚀 Setup & Installation
+Before running the project, make sure you have:
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/AmanKumar269/ATM-Simulator.git
-   cd ATM-Simulator
-   ```
+* JDK 8 or above
+* MySQL Server
+* MySQL Connector/J
+* JCalendar library
 
-2. **Create the database**
+## Database Setup
 
-   Create a MySQL database named `bankmanagementsystem` and a `login` table with the required columns (card number, PIN, name, balance, etc.).
+Create a MySQL database:
 
-   ```sql
-   CREATE DATABASE bankmanagementsystem;
-   USE bankmanagementsystem;
+```sql
+CREATE DATABASE bankmanagementsystem;
+```
 
-   CREATE TABLE login (
-       cardnumber VARCHAR(20),
-       pin VARCHAR(10),
-       balance DOUBLE
-       -- add other columns used by your Signup forms as needed
-   );
-   ```
+Then create the required tables according to the fields used in the Java classes.
 
-3. **Update database credentials**
+Update your MySQL username and password in `Conn.java`:
 
-   By default, the app connects using:
-   ```java
-   DriverManager.getConnection("jdbc:mysql:///bankmanagementsystem", "root", "root");
-   ```
-   Update the username/password in `Conn.java` to match your local MySQL setup.
+```java
+DriverManager.getConnection(
+    "jdbc:mysql:///bankmanagementsystem",
+    "root",
+    "root"
+);
+```
 
-4. **Add required libraries**
+Change the username and password according to your MySQL setup.
 
-   Add the following JARs to your project's build path:
-   - MySQL Connector/J
-   - JCalendar (`jcalendar-x.x.x.jar`)
+## Running the Project
 
-5. **Run the application**
+1. Clone the repository.
+2. Open the project in **IntelliJ IDEA / Eclipse / NetBeans**.
+3. Add the MySQL Connector/J and JCalendar JAR files.
+4. Create and configure the MySQL database.
+5. Run `Login.java`.
 
-   Compile and run `Login.java` — this is the entry point of the application.
-   ```bash
-   javac -d bin src/prog/*.java
-   java -cp "bin;lib/*" prog.Login
-   ```
+## What I Learned
 
----
+While building this project, I practiced:
 
-## 🖼️ Screens Overview
+* Java OOP concepts
+* Java Swing GUI development
+* JDBC and MySQL connectivity
+* SQL queries
+* Handling user input and validation
+* Connecting a Java application with a database
+* Working with multiple Java classes
 
-1. **Login Screen** — Enter Card Number & PIN to access your account
-2. **Signup Screens (3 pages)** — Fill personal, additional, and account details to open a new account and get a card number
-3. **Transactions Menu** — Choose from Deposit, Withdraw, Fast Cash, Mini Statement, PIN Change, or Balance Enquiry
+## Note
 
----
-
-## 📌 Notes
-
-- This project is built for **educational purposes** to demonstrate Java Swing GUI development combined with JDBC database operations.
-- Make sure MySQL service is running before launching the application.
-
----
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome. Feel free to open an issue or submit a pull request.
-
----
-
-## 📄 License
-
-This project is open-source and available for learning purposes.
+This project was created for **learning and practice purposes** to understand how a Java desktop application can interact with a MySQL database.
